@@ -4,6 +4,7 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import morgan from "morgan";
 import rateLimit from "express-rate-limit";
+import authRoutes from "./routes/auth.routes.js";
 
 import healthRoutes from "./routes/health.routes.js";
 
@@ -46,6 +47,7 @@ app.use("/api", limiter);
 
 // Routes
 app.use("/api/v1/health", healthRoutes);
+app.use("/api/v1/auth", authRoutes);
 
 // Error handling
 app.use(notFound);
