@@ -1,17 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0b1120;
-  --color-surface: #111827;
-  --color-primary: #22c55e;
-  --color-danger: #ef4444;
-  --color-border: #1f2937;
-  --color-muted: #94a3b8;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
-body {
-  margin: 0;
-  font-family: Inter, Arial, sans-serif;
-  background: #0b1120;
-  color: #f8fafc;
+:root { color-scheme: dark; font-family: var(--font-sans); background: #0b111b; color: #e5e7eb; }
+body { margin: 0; min-width: 320px; }
+button:not(:disabled) { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #34d399; outline-offset: 3px; }
+@layer components {
+  .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-50; }
+  .button.secondary { @apply border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800; }
+  .field { @apply block w-full min-h-12 rounded-lg border border-slate-700 bg-slate-950/55 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-emerald-400 disabled:opacity-60; }
+  .panel { @apply rounded-2xl border border-slate-800 bg-slate-900/65 p-6; }
+  .page-title { @apply text-3xl font-semibold tracking-tight text-white; }
+  .nav-link { @apply flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-400 transition hover:bg-slate-800 hover:text-white; }
+  .nav-active { @apply bg-emerald-400/10 text-emerald-300; }
+}
+.auth-hero {
+  background: radial-gradient(ellipse at 10% 75%, #12332e 0%, transparent 55%),
+    radial-gradient(ellipse at 95% 5%, #132238 0%, transparent 44%), #0b111b;
+}
+.auth-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .13;
+  background-image: linear-gradient(#5b716c 1px, transparent 1px), linear-gradient(90deg, #5b716c 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(135deg, transparent, black 60%, transparent);
 }
